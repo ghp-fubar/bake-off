@@ -1,0 +1,335 @@
+<!doctype html><html><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Document ingestion: vision vs text extraction</title><style>
+body{font:14px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#1a1d24;
+  max-width:1000px;margin:0 auto;padding:48px 28px 64px}
+.hdr{border-bottom:2px solid #1a1d24;padding-bottom:14px;margin-bottom:22px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.2px}
+.sub{color:#667;font-size:13px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#889;margin:34px 0 10px;font-weight:700}
+h3{font-size:14px;margin:22px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #e6e8ec;padding:8px 9px;text-align:left}
+th{color:#889;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.3px;vertical-align:bottom}
+.lh{font-weight:400;text-transform:none;letter-spacing:0;color:#aab}
+td.g{font-weight:600} td.best{background:#eef8f2;font-weight:700;color:#17724a}
+td.worst{background:#fdf1f0;color:#a3352d} td.na{color:#bbc}
+.tw{overflow-x:auto}
+.rec{background:#f3f8f5;border:1px solid #cfe7da;border-left:4px solid #2ba36a;border-radius:8px;padding:16px 18px}
+.rec .l{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#678;font-weight:700}
+.rec .m{font-size:22px;font-weight:800;margin:3px 0}
+.rec .w{color:#445;font-size:13px}
+.warn{background:#fdf6ec;border:1px solid #f0dcb8;border-left:4px solid #d99a2b;border-radius:8px;
+  padding:14px 16px;font-size:13.5px;line-height:1.6;margin:12px 0}
+.summary{font-size:14px;line-height:1.7;color:#2a2e36}
+.note{color:#667;font-size:12.5px;line-height:1.6}
+.big{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.big div{flex:1;min-width:150px;background:#f7f9fb;border:1px solid #e6e8ec;border-radius:8px;padding:13px 15px}
+.big .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#889;font-weight:700}
+.big .v{font-size:26px;font-weight:800;margin-top:2px}
+.big .s{font-size:12px;color:#667}
+code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:12.5px}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid #e6e8ec;color:#99a;font-size:11.5px}
+@media (max-width:600px){body{padding:24px 14px 40px}}
+</style></head><body>
+<div class=hdr><h1>Document ingestion: vision vs text extraction</h1>
+<div class=sub>64 damaged pages &middot; 3 vision models &middot; 256 graded fields per lane
+ &middot; Dirty documents (64)</div></div>
+<div class=rec><div class=l>What this run answers</div>
+<div class=m>Read the page directly. Do not put a text extractor in front of it.</div>
+<div class=w>Averaged over 3 models and 64 damaged pages, reading the page image
+recovered <b>77.6%</b> of ground-truth fields, against <b>63.7%</b> from
+layout-aware parser text and <b>59.8%</b> from OCR text. Vision is worth
+<b>+13.9 points</b> over the parser and <b>+17.8 points</b> over OCR on documents in this
+condition. Best reader: <b>Qwen/Qwen2.5-VL-7B-Instruct</b> at 80.1%.</div></div>
+<div class=big>
+  <div><div class=k>Page image</div><div class=v>77.6%</div><div class=s>fields recovered</div></div>
+  <div><div class=k>Parser text</div><div class=v>63.7%</div><div class=s>Nemotron Parse v1.2</div></div>
+  <div><div class=k>OCR text</div><div class=v>59.8%</div><div class=s>RapidOCR</div></div>
+</div>
+<h2>The three-lane matrix</h2><p class=summary>Every model answered the same question about every page three times: once looking at the page, once given only OCR text, once given only parser text. Same prompt, same ground truth, same grader. The only thing that changes is what the model was allowed to see.</p>
+<div class=tw><table><tr><th>Model</th><th>Page image</th><th>OCR text</th><th>Parser text</th><th>Parser vs OCR</th><th>Vision premium</th></tr>
+<tr><td class=g>moonshotai/Kimi-VL-A3B-Instruct</td><td>73.8%</td><td>55.9%</td><td>64.5%</td><td>+8.6 pts</td><td><b>+9.3 pts</b></td></tr>
+<tr><td class=g>openbmb/MiniCPM-V-4_5</td><td>78.9%</td><td>60.2%</td><td>58.6%</td><td>-1.6 pts</td><td><b>+18.7 pts</b></td></tr>
+<tr><td class=g>Qwen/Qwen2.5-VL-7B-Instruct</td><td>80.1%</td><td>63.3%</td><td>68.0%</td><td>+4.7 pts</td><td><b>+12.1 pts</b></td></tr>
+</table></div>
+<h2>What Nemotron Parse is doing here</h2>
+<p class=summary><b>It is not a contestant.</b> Nemotron Parse v1.2 is a document parser, not a
+question-answering model - it converts a page into markdown, keeping tables as tables. In this
+bake-off it plays the part of the extraction pipeline that a traditional document workflow puts
+in front of an LLM. Its output is precomputed once per page by
+<code>docsets/parse_precompute.py</code> and stored in the set's manifest, so every model is
+handed byte-identical parser text and the parser itself is never a variable between models.
+The same is true of the OCR lane, which uses RapidOCR.</p>
+<p class=summary>That design is deliberate: it makes the comparison <i>vision against extraction</i>
+rather than <i>one model against another model's preprocessing</i>. It also means the parse lane
+costs nothing at run time - no parser container, no API key, no GPU of its own.</p>
+<div class=warn><b>Parser failure modes this set exposed.</b><br><b>3 of 64 pages returned no text at all.</b> The parser classified the whole page as a picture and stopped: Patient intake form (torn), Patient intake form (dim photo), Patient intake form (bleed). Those pages were graded honestly - every model was handed "(no text recognized)" and scored on what it could do with that.<br><br><b>1 page ran away.</b> On Internal memo (water) the parser emitted a correct header table and then repeated one sentence to its token ceiling - 31,269 characters, roughly 6 minutes of GPU time for one page. Left in the data as produced rather than trimmed.</div>
+<h2>How the 64 pages were built and interpreted</h2>
+<p class=summary>The set is synthetic on purpose, because the ground truth has to be known before
+the page is damaged. Each page starts as a clean rendered document with its field values chosen
+first - job number, date, name, total - and is then destroyed by one of eight damage profiles:
+bleed, crumpled, dim photo, fax, low-res, photocopy, torn, water. Damage is applied with a fixed seed, so the set regenerates byte for byte.</p>
+<p class=summary>8 document archetypes &times; 8 damage profiles = 64 pages.
+Every page is graded on 4 fields by exact-value match against the key that was
+decided before any damage was applied. There is no judge model anywhere in this pipeline - a field
+is either the known value or it is not.</p>
+<h3>Accuracy by damage type</h3>
+<p class=note>Ordered by how much reading the page beats the parser. This is where an average hides the answer: the pipelines are competitive on clean-ish scans and collapse on the physical damage. <b>Read these two tables as direction, not measurement.</b> Each row is only 8 pages (32 fields), so a single field is worth 3.1 points and individual cells swing hard. The column-level pattern is the signal; a single cell is not. See <i>How reproducible is this?</i> below.</p>
+<div class=tw><table><tr><th>Damage type</th><th>Pages</th>
+<th>Kimi-VL-A3B-Instruct<br><span class=lh>Page image</span></th>
+<th>Kimi-VL-A3B-Instruct<br><span class=lh>OCR text</span></th>
+<th>Kimi-VL-A3B-Instruct<br><span class=lh>Parser text</span></th>
+<th>MiniCPM-V-4_5<br><span class=lh>Page image</span></th>
+<th>MiniCPM-V-4_5<br><span class=lh>OCR text</span></th>
+<th>MiniCPM-V-4_5<br><span class=lh>Parser text</span></th>
+<th>Qwen2.5-VL-7B-Instruct<br><span class=lh>Page image</span></th>
+<th>Qwen2.5-VL-7B-Instruct<br><span class=lh>OCR text</span></th>
+<th>Qwen2.5-VL-7B-Instruct<br><span class=lh>Parser text</span></th>
+</tr>
+<tr><td class=g>bleed</td><td>8</td>
+<td class=best>90.6%</td>
+<td>75.0%</td>
+<td>68.8%</td>
+<td class=best>90.6%</td>
+<td>71.9%</td>
+<td class=worst>62.5%</td>
+<td class=best>90.6%</td>
+<td>75.0%</td>
+<td>65.6%</td>
+</tr>
+<tr><td class=g>dim photo</td><td>8</td>
+<td>68.8%</td>
+<td class=worst>37.5%</td>
+<td>46.9%</td>
+<td>68.8%</td>
+<td>53.1%</td>
+<td>56.2%</td>
+<td class=best>81.2%</td>
+<td>53.1%</td>
+<td>50.0%</td>
+</tr>
+<tr><td class=g>photocopy</td><td>8</td>
+<td>87.5%</td>
+<td>71.9%</td>
+<td>75.0%</td>
+<td>87.5%</td>
+<td>78.1%</td>
+<td class=worst>46.9%</td>
+<td class=best>90.6%</td>
+<td>75.0%</td>
+<td>84.4%</td>
+</tr>
+<tr><td class=g>water</td><td>8</td>
+<td class=best>62.5%</td>
+<td class=worst>40.6%</td>
+<td>43.8%</td>
+<td class=best>62.5%</td>
+<td class=worst>40.6%</td>
+<td class=worst>40.6%</td>
+<td>59.4%</td>
+<td>43.8%</td>
+<td>43.8%</td>
+</tr>
+<tr><td class=g>torn</td><td>8</td>
+<td>75.0%</td>
+<td>68.8%</td>
+<td>59.4%</td>
+<td>75.0%</td>
+<td>71.9%</td>
+<td class=worst>56.2%</td>
+<td class=best>78.1%</td>
+<td>71.9%</td>
+<td>71.9%</td>
+</tr>
+<tr><td class=g>fax</td><td>8</td>
+<td>81.2%</td>
+<td class=worst>40.6%</td>
+<td>71.9%</td>
+<td>81.2%</td>
+<td>43.8%</td>
+<td>75.0%</td>
+<td class=best>84.4%</td>
+<td>59.4%</td>
+<td>71.9%</td>
+</tr>
+<tr><td class=g>low-res</td><td>8</td>
+<td>65.6%</td>
+<td class=worst>40.6%</td>
+<td>71.9%</td>
+<td class=best>75.0%</td>
+<td>43.8%</td>
+<td>56.2%</td>
+<td>71.9%</td>
+<td>43.8%</td>
+<td>71.9%</td>
+</tr>
+<tr><td class=g>crumpled</td><td>8</td>
+<td class=worst>59.4%</td>
+<td>71.9%</td>
+<td>78.1%</td>
+<td class=best>90.6%</td>
+<td>78.1%</td>
+<td>75.0%</td>
+<td>84.4%</td>
+<td>84.4%</td>
+<td>84.4%</td>
+</tr>
+</table></div>
+<h3>Accuracy by document type</h3>
+<p class=note>Handwriting is where extraction loses outright. Printed and tabular documents are where a parser earns its place. <b>Read these two tables as direction, not measurement.</b> Each row is only 8 pages (32 fields), so a single field is worth 3.1 points and individual cells swing hard. The column-level pattern is the signal; a single cell is not. See <i>How reproducible is this?</i> below.</p>
+<div class=tw><table><tr><th>Document type</th><th>Pages</th>
+<th>Kimi-VL-A3B-Instruct<br><span class=lh>Page image</span></th>
+<th>Kimi-VL-A3B-Instruct<br><span class=lh>OCR text</span></th>
+<th>Kimi-VL-A3B-Instruct<br><span class=lh>Parser text</span></th>
+<th>MiniCPM-V-4_5<br><span class=lh>Page image</span></th>
+<th>MiniCPM-V-4_5<br><span class=lh>OCR text</span></th>
+<th>MiniCPM-V-4_5<br><span class=lh>Parser text</span></th>
+<th>Qwen2.5-VL-7B-Instruct<br><span class=lh>Page image</span></th>
+<th>Qwen2.5-VL-7B-Instruct<br><span class=lh>OCR text</span></th>
+<th>Qwen2.5-VL-7B-Instruct<br><span class=lh>Parser text</span></th>
+</tr>
+<tr><td class=g>Patient intake form</td><td>8</td>
+<td>68.8%</td>
+<td>56.2%</td>
+<td>37.5%</td>
+<td>62.5%</td>
+<td>40.6%</td>
+<td class=worst>28.1%</td>
+<td class=best>75.0%</td>
+<td>53.1%</td>
+<td>37.5%</td>
+</tr>
+<tr><td class=g>Handwritten meter log</td><td>8</td>
+<td>59.4%</td>
+<td class=worst>12.5%</td>
+<td>40.6%</td>
+<td class=best>75.0%</td>
+<td>25.0%</td>
+<td>37.5%</td>
+<td>62.5%</td>
+<td>31.2%</td>
+<td>46.9%</td>
+</tr>
+<tr><td class=g>Till receipt</td><td>8</td>
+<td>78.1%</td>
+<td>59.4%</td>
+<td>59.4%</td>
+<td>81.2%</td>
+<td>65.6%</td>
+<td class=worst>53.1%</td>
+<td class=best>84.4%</td>
+<td>71.9%</td>
+<td>62.5%</td>
+</tr>
+<tr><td class=g>Handwritten site note</td><td>8</td>
+<td class=best>78.1%</td>
+<td class=worst>37.5%</td>
+<td>59.4%</td>
+<td>75.0%</td>
+<td>40.6%</td>
+<td>59.4%</td>
+<td>75.0%</td>
+<td>40.6%</td>
+<td>59.4%</td>
+</tr>
+<tr><td class=g>Internal memo</td><td>8</td>
+<td class=best>96.9%</td>
+<td>71.9%</td>
+<td>87.5%</td>
+<td>93.8%</td>
+<td>78.1%</td>
+<td class=worst>62.5%</td>
+<td>93.8%</td>
+<td>75.0%</td>
+<td>87.5%</td>
+</tr>
+<tr><td class=g>Faxed purchase order</td><td>8</td>
+<td>75.0%</td>
+<td class=worst>59.4%</td>
+<td>81.2%</td>
+<td>81.2%</td>
+<td>68.8%</td>
+<td class=worst>59.4%</td>
+<td class=best>84.4%</td>
+<td>68.8%</td>
+<td>81.2%</td>
+</tr>
+<tr><td class=g>Supplier invoice</td><td>8</td>
+<td>87.5%</td>
+<td class=worst>84.4%</td>
+<td>93.8%</td>
+<td class=best>96.9%</td>
+<td>87.5%</td>
+<td>93.8%</td>
+<td>93.8%</td>
+<td>87.5%</td>
+<td class=best>96.9%</td>
+</tr>
+<tr><td class=g>Shipping label</td><td>8</td>
+<td class=worst>46.9%</td>
+<td>65.6%</td>
+<td>56.2%</td>
+<td>65.6%</td>
+<td>75.0%</td>
+<td>75.0%</td>
+<td>71.9%</td>
+<td class=best>78.1%</td>
+<td>71.9%</td>
+</tr>
+</table></div>
+<h2>Speed, and why it is not comparable here</h2>
+<div class=tw><table><tr><th>Model</th><th>Ran on</th><th>Time per page</th><th>Pages per minute</th></tr>
+<tr><td class=g>moonshotai/Kimi-VL-A3B-Instruct</td><td>Dell Pro Max GB10 &middot; NVIDIA GB10</td><td>1.5s</td><td>39.8/min</td></tr>
+<tr><td class=g>openbmb/MiniCPM-V-4_5</td><td>XR7620 L4 (GPU 0) &middot; NVIDIA L4</td><td>24.6s</td><td>2.4/min</td></tr>
+<tr><td class=g>Qwen/Qwen2.5-VL-7B-Instruct</td><td>XR7620 L4 (GPU 1) &middot; NVIDIA L4</td><td>2.9s</td><td>20.5/min</td></tr>
+</table></div>
+<div class=warn><b>Read the speed column with care.</b> Each model was served on
+different hardware in this run, so the timings compare <i>deployments</i>, not models. Accuracy is
+the clean comparison here: every model saw identical inputs and was graded identically. To compare
+speed fairly, run the same three models on the same machine one at a time.</div>
+<h2>How reproducible is this?</h2>
+<p class=summary>Two independent passes in this run measured the same thing: reading the page
+image. Same pages, same prompt, same token limit, same greedy decoding, same field grader. The
+difference between them is this harness's reproducibility, measured rather than claimed.</p>
+<div class=tw><table><tr><th>Model</th><th>Pass 1 fields</th><th>Pass 2 fields</th>
+<th>Difference</th><th>Tokens per answer</th></tr>
+<tr><td class=g>moonshotai/Kimi-VL-A3B-Instruct</td><td>192/256</td><td>189/256</td><td>3 fields (1.2%)</td><td>43</td></tr>
+<tr><td class=g>openbmb/MiniCPM-V-4_5</td><td>184/256</td><td>202/256</td><td class=worst>18 fields (7.0%)</td><td>374</td></tr>
+<tr><td class=g>Qwen/Qwen2.5-VL-7B-Instruct</td><td>206/256</td><td>205/256</td><td>1 field (0.4%)</td><td>40</td></tr>
+</table></div>
+<div class=warn><b>Verbose models are less reproducible, and it is the
+token count that predicts it.</b> MiniCPM-V-4_5 writes 374 tokens per answer
+and moved 18 fields between passes; the models answering in ~40 tokens moved
+1-3. Greedy decoding
+(<code>temperature: 0</code>) is not bit-reproducible under continuous batching - batch
+composition changes floating-point reduction order, which flips the argmax on near-ties, and one
+early divergence cascades through a long answer.<br><br>
+<b>What this means for reading the tables above.</b> The headline finding - reading the page beats
+both extraction pipelines by a wide margin - is far larger than this noise and is safe. Gaps
+between individual models of a few points are not: on this evidence, treat differences under about
+7 points as a tie, or average several
+passes.</div>
+<h2>What to take from this</h2>
+<p class=summary><b>On documents in this condition, a text-extraction stage subtracts accuracy.</b>
+Every model did better looking at the page than being handed the best available extraction of it.
+The parser beats raw OCR - it is the better pipeline of the two - but both sit below simply showing
+the model the page.</p>
+<p class=summary><b>Where a parser still earns its place:</b> printed, tabular, structurally
+regular documents, and any workflow that needs the text itself rather than an answer - search
+indexing, redaction, archival, or feeding a system that cannot accept images. The per-document-type
+table above shows the gap narrowing sharply on printed forms and invoices.</p>
+<p class=summary><b>Model choice matters less than input choice, but it is not free.</b> The spread
+between the best and worst model on the image lane is
+6.3
+points; the spread between reading the page and reading OCR text is 17.8 points. Fix the input
+path first, then pick the model.</p>
+<h2>Reproducing this</h2>
+<p class=note>Set: <code>docs-dirty-64</code>, shipped with the tool including both precomputed text
+lanes. Settings &rarr; Compare baseline &rarr; <b>Both</b>, then Play. The parser text was baked
+separately with <code>python3 dashboard/docsets/parse_precompute.py docs-dirty-64</code> against a
+Nemotron Parse NIM; that step is not needed to reproduce the comparison, only to add the lane to a
+new set. Grading, prompts and ground truth are identical across lanes and models.</p>
+<div class=foot>Generated by bake-off &middot; all models run on in-house hardware &middot;
+Dirty documents (64) &middot; 64 pages &middot; 256 fields per lane</div>
+</body></html>

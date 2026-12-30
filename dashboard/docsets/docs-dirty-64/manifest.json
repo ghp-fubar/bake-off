@@ -1,0 +1,906 @@
+{
+  "id": "docs-dirty-64",
+  "name": "Dirty documents (64)",
+  "desc": "Sixty-four ruined pages: faxes, third-generation photocopies, crumpled paper, water damage, tears, phone photos in bad light and handwriting. Eight document kinds under eight damage types, so OCR, parser and page image can be compared per kind of damage.",
+  "type": "doc",
+  "suggest": 512,
+  "order": 9,
+  "rows": [
+    {
+      "file": "page-01.png",
+      "label": "Handwritten site note (fax)",
+      "damage": "fax",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: JOB NUMBER; DATE; ENGINEER; HOURS ON SITE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "JOB NUMBER": "WO-4311",
+        "DATE": "16/07/26",
+        "ENGINEER": "Lena Whitfield",
+        "HOURS ON SITE": "5.0"
+      },
+      "ocr": "FAXFROM 477-3652 P.1 10/13 01:34\nSite notes\nJob W0-4311\nQate1elor/p6\nngineer:Xena mRitlield\nlaced tAe-aeal on pimp\nbearing was iry.Drieren a\nspare from.stores!\nHoura on afte. 5.0\nParto uped tex loltma",
+      "parse": "FAX FROM 477-3652 P.1 10/13 0134\n\nSite notes\n\nJob WO-4311\n\nDate 16/07/26\n\nEngineer: Jena Mhitfield\n\nReplaced the seal on pump 2,\n\nbearing was dry. Ordered a\n\nspare from stores\n\nHours on site: S.O\n\nParts used: Her boltTM2"
+    },
+    {
+      "file": "page-02.png",
+      "label": "Handwritten site note (crumpled)",
+      "damage": "crumpled",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: JOB NUMBER; DATE; ENGINEER; HOURS ON SITE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "JOB NUMBER": "WO-3663",
+        "DATE": "15/06/24",
+        "ENGINEER": "Colin Ferreira",
+        "HOURS ON SITE": "1.5"
+      },
+      "ocr": "Site notes\nJolm-3663\nDate15/06/24\nEngineer:Colinterreira\nReplaced the seal on pump 2,\nbearing was dry. Ordered a\napare from xtoreo.\nHours on site: 1.5\nParto woed:Mire rope 8mn",
+      "parse": "Site notes\n\nJoli MO-3663\n\nDate 15/06/24\n\nEngineer: Colin Ferreira\n\nReplaced the seal on pump 2.\n\nbearing was dry. Ordered a\n\nspare from stores\n\nHours on site: 1.5\n\nParts used: Mire rope 8mm"
+    },
+    {
+      "file": "page-03.png",
+      "label": "Handwritten site note (photocopy)",
+      "damage": "photocopy",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: JOB NUMBER; DATE; ENGINEER; HOURS ON SITE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "JOB NUMBER": "WO-9858",
+        "DATE": "17/10/22",
+        "ENGINEER": "Tomas Lindqvist",
+        "HOURS ON SITE": "11.0"
+      },
+      "ocr": "Site notes\nJob W0-9858\nDate 17/10/22\nEngineer: Jomao dindgiriot\nReplaced the seal on pump 2.\nbearing wao dry. Ordered a\nspare frh stores.\nHours on Site: 11.0\nParto uoed. Hep lolt M2",
+      "parse": "Site notes\n\nJob WO-9858\n\nDate 17/90/22\n\nEngineer: Tomas Lindqvist\n\nReplaced the seal on pump 2,\n\nbearing was dry. Ordered a\n\nspare from stores.\n\nHours on Site: 11.0\n\nParts used: Hey boltTM2"
+    },
+    {
+      "file": "page-04.png",
+      "label": "Handwritten site note (low-res)",
+      "damage": "low-res",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: JOB NUMBER; DATE; ENGINEER; HOURS ON SITE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "JOB NUMBER": "WO-1435",
+        "DATE": "23/12/25",
+        "ENGINEER": "Omar Adeyemi",
+        "HOURS ON SITE": "2.0"
+      },
+      "ocr": "ditenoteo\n\u4e3aate23/ia/25\nEngineer Omar Qldeyene\nlearing wa dnyOndeneda\npore fidert.\nHouaonate.20\nPutratedHdradehate",
+      "parse": "Site notes\n\nJob MO-1435 Date 23/12/25 Engineer: Omar Adeyemi Rejected the seal or pump 2. bearing was dry. Ordered a spare fish store.\n\nHours on site: 2.0 Parts used Hydroxic back"
+    },
+    {
+      "file": "page-05.png",
+      "label": "Handwritten site note (water)",
+      "damage": "water",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: JOB NUMBER; DATE; ENGINEER; HOURS ON SITE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "JOB NUMBER": "WO-1801",
+        "DATE": "09/10/22",
+        "ENGINEER": "Marta Bergstrom",
+        "HOURS ON SITE": "11.5"
+      },
+      "ocr": "Site notes\nFol MO-1801\nDate04/10/22\ngineer: Marta Bergst\nlaced the\nalonpu\naring wao dry. Qrdere\nare froh stores.\nHours on site: 11.5\nParto woed: Bearing 62",
+      "parse": "## Site notes\n\nJoli MO-1801\n\nDate 09/10/22\n\nEngineer: Marta Bergst\n\nClaced the seal on put\n\naring was dry, Ordere, pare from stores.\n\nHours on site: 11.5\n\nParts used, Bearing 620"
+    },
+    {
+      "file": "page-06.png",
+      "label": "Handwritten site note (torn)",
+      "damage": "torn",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: JOB NUMBER; DATE; ENGINEER; HOURS ON SITE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "JOB NUMBER": "WO-3940",
+        "DATE": "04/09/21",
+        "ENGINEER": "Ingrid Whitfield",
+        "HOURS ON SITE": "2.5"
+      },
+      "ocr": "Site notes\nJol M3440\nbate04/04/21\nEngineer:Kngrid MhitJield\nReplaced the oeal on pump 3,\nbearing wao dry. Qrdered a\nQ\nopareg\nPromotoieo.\nHoura on aite. 2.5\nParto uoed:Haoketoet",
+      "parse": "Site notes\n\nJoli MO 3940\n\nDate 04/09/21\n\nEngineer: Ingrid Whitfield\n\nReplaced the seal on pump 2,\n\nbearing was dry. Ordered a\n\nspare from stores.\n\nHours on site: 2.5\n\nParts used: Gasketset"
+    },
+    {
+      "file": "page-07.png",
+      "label": "Handwritten site note (dim photo)",
+      "damage": "dim photo",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: JOB NUMBER; DATE; ENGINEER; HOURS ON SITE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "JOB NUMBER": "WO-4199",
+        "DATE": "28/10/21",
+        "ENGINEER": "Marta Adeyemi",
+        "HOURS ON SITE": "9.0"
+      },
+      "ocr": "Sitenoteo\nJobW0-4199\nDate28/10/21\nEnginter:Marta Adeyen\neawr\nwaodry\nHouraoroite9.0\nParto usedHasketset",
+      "parse": "Site notes\n\nJob WO- 9199 Date 28/10/21 Engineer: Maria Moyeni\n\nReplaced the seal on pump 3, bearing was dry. Ordered a spare from stores. Hours on site: 4.0 Parts used Basket set"
+    },
+    {
+      "file": "page-08.png",
+      "label": "Handwritten site note (bleed)",
+      "damage": "bleed",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: JOB NUMBER; DATE; ENGINEER; HOURS ON SITE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "JOB NUMBER": "WO-3791",
+        "DATE": "23/12/24",
+        "ENGINEER": "Hank Whitfield",
+        "HOURS ON SITE": "3.5"
+      },
+      "ocr": "WELEBBEVDIVC2\ndite notea\nT-3T12e2\n960\nHol MQ-37q1\nBate23/12124\nEngineer: Hank Whitfield\necldolss\nReplaced the seal on pump 2,\nsslaolfs\nbearing was dry. Ordered a\napare from atoreo.\nHoutvo on oite. 3.5\nPartovwaed:Haoketoet",
+      "parse": "Site notes\n\n| **v8** | **pnlbsos** | **1979M** |\n|---|---|---|\n| Joli MO-3791 |  | 2-N |\n| Date 23/12/24 |  | 4-N |\n| Engineer: Hank Whitfield |  | 5-N |\n| Replaced the seal on pump 2, |  | 2-N |\n| bearing was dry. Ordered a |  |  |\n\nspare from stores:\n\nHours on site: 3.s\n\nParts used: Gasket set"
+    },
+    {
+      "file": "page-09.png",
+      "label": "Faxed purchase order (fax)",
+      "damage": "fax",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: PURCHASE ORDER; SUPPLIER; REQUIRED BY; ORDER TOTAL. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "PURCHASE ORDER": "PO275690",
+        "SUPPLIER": "Blue Harbor Freight",
+        "REQUIRED BY": "20/04/21",
+        "ORDER TOTAL": "20,354.10"
+      },
+      "ocr": "FAXFROM 498-7446 P.5 02/28 02:18\nPURCHASE ORDE!\nPurchase ofder\nP0275690\nSupplier\nBlue Harbor Frelght\nRequired by\n20/04/21\nQty\nUnlt\nprlce\nItem.\n13\ncase\n287.62.\nHydraullc hoso\n39\n173.11\nCoupling nut\n24\nroll\n144.50\nGasket set\n29\n160.18\nORDER T0TAL 20.354.10",
+      "parse": "FAX FROM 498-7446 P5 02/28 0218\n\nDISCHACH OTHER\n\nPurchase order\n\nSupplier\n\nRequired by\n\nPO275690\n\nBlue Harbor Freight\n\n20/04/21\n\n| **Item** | **Qty** | **Unit** | **Price** |\n|---|---|---|---|\n| Basing 6304 |  |  | 63.48 |\n| Hydraulic hose | 13 | case | 287.62 |\n| Coupling nut | 39 | kg | 173.11 |\n| Gasket set | 24 | roll | 144.50 |\n| Gasket cat | 29 |  | 169.49 |\n\nORDER TOTAL 20,354.10"
+    },
+    {
+      "file": "page-10.png",
+      "label": "Faxed purchase order (crumpled)",
+      "damage": "crumpled",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: PURCHASE ORDER; SUPPLIER; REQUIRED BY; ORDER TOTAL. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "PURCHASE ORDER": "PO400005",
+        "SUPPLIER": "Kestrel Mills",
+        "REQUIRED BY": "14/01/25",
+        "ORDER TOTAL": "9,360.62"
+      },
+      "ocr": "PURCHASE ORDER\nPurchase order\nP0400005\nSupplier\nKestrel Mills\nRequired by\n14/01/25\nItem\nQty\nUnit\nPrice\nHydraulichose\n15\nrol\n299.56\nCoupling nut\n15\ncase\n61.84\nSeal kit\n33\nm\n49.96\nHydraulichose\n17\nea\n134.76\nORDER TOTAL 9,360.62",
+      "parse": "PURCHASE ORDER\n\nPurchase order PO400005\n\nSupplier Kestrel Mills\n\nRequired by 14/01/25\n\n| **Item** | **Qty** | **Unit** | **Price** |\n|---|---|---|---|\n| Hydraulic hose | 15 | rol | 299.56 |\n| Coupling nut | 15 | case | 61.84 |\n| Seal kit | 33 | m | 49.96 |\n| Hydraulic hose | 17 | ea | 134.76 |\n\nORDER TOTAL 9,360,62"
+    },
+    {
+      "file": "page-11.png",
+      "label": "Faxed purchase order (photocopy)",
+      "damage": "photocopy",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: PURCHASE ORDER; SUPPLIER; REQUIRED BY; ORDER TOTAL. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "PURCHASE ORDER": "PO190826",
+        "SUPPLIER": "Ravensworth Ltd",
+        "REQUIRED BY": "28/01/22",
+        "ORDER TOTAL": "9,990.84"
+      },
+      "ocr": "PURCHASE ORDER\nPurchaseorder\nPO190826\nSupplier\nRavensworth Ltd\nRequired by\n28/01/22\nItem\nQty\nUnit\nPrice\nHydraulichose\n26\ndrum\n291.12\nSeal kit\n6\ndrumi\n100.04\nHydraulichose\n23\nkg\n79.20\nORDER TOTAL 9,990.84",
+      "parse": "# PURCHASE ORDER\n\nPurchase order **PO190826**\n\nSupplier **Ravensworth Ltd**\n\nRequired by 28/01/22\n\n| **Item** | **Qty** | **Unit** | **Price** |\n|---|---|---|---|\n| Hydraulic hose | 26 | drum | 291.12 |\n| Seal kit | 6 | drum | 100.04 |\n| Hydraulic hose | 23 | kg | 79.20 |\n\n**ORDER TOTAL 9,990.84**"
+    },
+    {
+      "file": "page-12.png",
+      "label": "Faxed purchase order (low-res)",
+      "damage": "low-res",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: PURCHASE ORDER; SUPPLIER; REQUIRED BY; ORDER TOTAL. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "PURCHASE ORDER": "PO285701",
+        "SUPPLIER": "Corvid Logistics",
+        "REQUIRED BY": "18/01/22",
+        "ORDER TOTAL": "17,267.30"
+      },
+      "ocr": "PURCHASEORDER\nArchase order\nSuspier\nCorvid Logistics\nNequred by\n18/01/22\nIten\nQty\nMeit\nPeite\nDuuhing40nms\n16\n252.00\nFaer catrifge\n10\n22.57\nBusNisg 1oen\n29\n97.54\nBusNisg 40nm\n117.51\nSeli\n14\n285.21\nORDER T0TAL17,267.30",
+      "parse": "# PURCHASE ORDER\n\nPurchase order PO285701\n\nSupplier Corvid Logistics\n\nRequired by 18/01/22\n\n| **Item** | **Qty** | **Unit** | **Price** |\n|---|---|---|---|\n| Bushing 40mm | 16 | m | 252.89 |\n| Filter cartridge | 10 | pellet | 32.52 |\n| Bushing 40mm | 29 | case | 97.54 |\n| Bushing 40mm | 4 | ee | 117.51 |\n| Seal kit | 34 | case | 285.21 |\n\n**ORDER TOTAL 17,267.30**"
+    },
+    {
+      "file": "page-13.png",
+      "label": "Faxed purchase order (water)",
+      "damage": "water",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: PURCHASE ORDER; SUPPLIER; REQUIRED BY; ORDER TOTAL. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "PURCHASE ORDER": "PO368738",
+        "SUPPLIER": "Kestrel Mills",
+        "REQUIRED BY": "04/05/23",
+        "ORDER TOTAL": "18,297.52"
+      },
+      "ocr": "PURCHASE\nase order\n8738\nplier\nel Mills\nequired by\nItem\nUnit\nPrice\nFilter cartridge\nm\n156.12\nHex bolt M12\n23\ndrum\n164.95\nGas\net\n27\nkg\n286.72\ng nut\n231.28\nling nut\n36.47\nORDER T0TAL 18,297.52",
+      "parse": "# URCHASE\n\n| **Phase order supplier required by** | **68738 Del Mills** |  |\n|---|---|---|\n\n| **Item** | **Unit** | **Price** |  |\n|---|---|---|---|\n| Filter cartridge | m | 156.12 |  |\n| Hex bolt M12 | 23 | drum | 164.95 |\n| Gas inlet | 27 | kg | 286.72 |\n| Coupling nut | p | box | 231.28 |\n| Coupling nut |  |  | 36.47 |\n\n## ORDER TOTAL 18,297.52"
+    },
+    {
+      "file": "page-14.png",
+      "label": "Faxed purchase order (torn)",
+      "damage": "torn",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: PURCHASE ORDER; SUPPLIER; REQUIRED BY; ORDER TOTAL. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "PURCHASE ORDER": "PO752535",
+        "SUPPLIER": "Pinewood Joinery",
+        "REQUIRED BY": "24/03/26",
+        "ORDER TOTAL": "14,429.96"
+      },
+      "ocr": "JRCHASEORDER\nase order\nP0752535\nPinewood Joinery\nby\n24/03/26\nQty\nUnit\nPrice\n40mm\n4\nroll\n183.16\nbelt\n39\nroll\n149.41\nbolt M12\n30\npallet\n262.34\nDERTOTAL14,429.96",
+      "parse": "# PURCHASE ORDER\n\nPurchase order **PO752535 Pinewood Joinery** **24/03/26**\n\n| **Order** | **Qty** | **Unit** | **Price** |\n|---|---|---|---|\n| 183.16 | Spring 40mm | 4 | roll 183.16 |\n| 183.16 | Blue belt | 39 | roll 149.41 |\n| 183.16 | Bolt M12 | 30 | pallet 262.34 |\n\n**ORDER TOTAL 14,429.96**"
+    },
+    {
+      "file": "page-15.png",
+      "label": "Faxed purchase order (dim photo)",
+      "damage": "dim photo",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: PURCHASE ORDER; SUPPLIER; REQUIRED BY; ORDER TOTAL. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "PURCHASE ORDER": "PO218100",
+        "SUPPLIER": "Kestrel Mills",
+        "REQUIRED BY": "25/06/23",
+        "ORDER TOTAL": "14,927.27"
+      },
+      "ocr": "PURCHASE ORDER\nP0218100\nKestrel Mills\n25/06/23\n27\n192.02\n23\n254.01\n16\n243.77\nORDER TOTAL 14,927.27",
+      "parse": "# PURCHASE ORDER\n\nPurchase order  PO218100\n\nSupplier  Kestrel Mills\n\nRequired by  25/06/23\n\n| **Item** | **Qty** | **Unit** | **Price** |\n|---|---|---|---|\n| Drive belt | 27 | ee | 192.02 |\n| Drive belt | 23 | drum | 254.01 |\n| Drive belt | 16 | pallet | 243.77 |\n\n# ORDER TOTAL 14,927.27"
+    },
+    {
+      "file": "page-16.png",
+      "label": "Faxed purchase order (bleed)",
+      "damage": "bleed",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: PURCHASE ORDER; SUPPLIER; REQUIRED BY; ORDER TOTAL. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "PURCHASE ORDER": "PO713761",
+        "SUPPLIER": "Thornbury Plant Hire",
+        "REQUIRED BY": "03/03/24",
+        "ORDER TOTAL": "11,152.70"
+      },
+      "ocr": "PURCHASE ORDEROMHM IAVAHTVI\nPurchase.order\nP0713761\nSupplier\nThornbury Plant Hire oxO nilo3\nRequired by\n03/03/24\nlavo1qq69mjt19vo\nItem\nQty\nUnit\nPrice\nmo1f159929X639\n38\n20.39\nHydraulic hose\npallet\n91\nWirerope8mm\n28\nbox\n92.56\nnA\nCoupling nut\n10\nbox\n89.28\nGasketset\n31\ndrum\n222.37\nORDER.T0TAL 11,152.70",
+      "parse": "PURCHASE ORDER\n\nPurchase order PO713761\n\nSupplier Thornbury Plant Hire\n\nRequired by 03/03/24\n\n| **Item** | **Qty** | **Unit** | **Price** |\n|---|---|---|---|\n| Hydraulic hose | 38 | pallet | 20.39 |\n| Wire rope 8mm | 28 | box | 92.56 |\n| Coupling nut | 10 | box | 89.28 |\n| Gasket set | 31 | drum | 222.37 |\n\n# ORDER TOTAL 11,152.70"
+    },
+    {
+      "file": "page-17.png",
+      "label": "Till receipt (fax)",
+      "damage": "fax",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: REF; DATE; TOTAL; CARD. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "REF": "96402",
+        "DATE": "24/04/25",
+        "TOTAL": "110.80",
+        "CARD": "****6284"
+      },
+      "ocr": "FAXFROM 374-2654 P.8 02/16 00:02\nNORTHGATE SUPPLY\nAnvi! Co!\nTERMINAL 07\n24/04/25\nREF 96402\nGasket sot\n19.91\nwire rop@ 8mm\n59.53\nHydraulie hos\n31.35\nTATA!\n110\nI ++ r=\nCARD****6284",
+      "parse": "FAXFROM374-2654 P8 02/16 0002\n\nNORTHGATE SUPPLY\n\nAnvil Count\n\nTERMINAL 07 24/04/25\n\nREF 96402\n\n| Gasket set | 19.91 |\n|---|---|\n| Wire rope 8mm | 59.53 |\n| Hydraulic hose | 31.35 |\n| TOTAL | 110.00 |\n| CARD *****6284 |  |"
+    },
+    {
+      "file": "page-18.png",
+      "label": "Till receipt (crumpled)",
+      "damage": "crumpled",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: REF; DATE; TOTAL; CARD. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "REF": "47718",
+        "DATE": "14/01/26",
+        "TOTAL": "351.79",
+        "CARD": "****3266"
+      },
+      "ocr": "ARDENT FABRICATION\nKiln Street\nTERMINAL 06\n14/01/26\nREF 47718\nBearing 6204\n69.46\nCoupling nut\n85.05\nHydraulic hose\n46.93\nCoupling nut\n64.19\nWire rope 8mm\n37.59\nBushing 40mm\n48.58\nTOTAL\n351.79\nCARD****3266",
+      "parse": "#ARDENT FABRICATION\n\nKiln Street\n\n| TERMINAL 06 | 14/01/26 |\n|---|---|\n| REF 47718 |  |\n| Bearing 6204 | 69.46 |\n| Coupling nut | 85.05 |\n| Hydraulic hose | 46.93 |\n| Coupling nut | 64.19 |\n| Wire rope 8mm | 37.59 |\n| _Bushing 40mm_ | 48.58 |\n| TOTAL | 351.79 |\n| CARD *****3266 |  |"
+    },
+    {
+      "file": "page-19.png",
+      "label": "Till receipt (photocopy)",
+      "damage": "photocopy",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: REF; DATE; TOTAL; CARD. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "REF": "28792",
+        "DATE": "15/07/25",
+        "TOTAL": "176.56",
+        "CARD": "****7500"
+      },
+      "ocr": "THORNBURY PLANT HIRE\nAnvil Court\nTERMINAL 06\n15/07/25\nREF28792\nBushing\n40mm\n66.82\nWirerope8mm\n25.10\nGasket set\n84.64.\nTOTAL\n176.56\nCARD****7500",
+      "parse": "# THORNBURY PLANT HIRE\n\nAnvil Court\n\nTERMINAL 06 15/07/25\n\nREF 28792\n\n| Bushing 40mm | 66.82 |\n|---|---|\n| Wire rope 8mm | 25.10 |\n| Gasket set | 84.64 |\n| TOTAL | 176.56 |\n| CARD *****7500 |  |"
+    },
+    {
+      "file": "page-20.png",
+      "label": "Till receipt (low-res)",
+      "damage": "low-res",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: REF; DATE; TOTAL; CARD. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "REF": "70089",
+        "DATE": "01/01/24",
+        "TOTAL": "264.86",
+        "CARD": "****6942"
+      },
+      "ocr": "NORTHGATE SUPPLY\nFouney Was\nTERPEVAL2\n01/01/24\nREF21689\nGatlet set\n53.41\nCouptingmut\nOK\nBearisg 6204\n35.29\nDria telt\n31-22\nTOTAL\n264.86",
+      "parse": "NORTHGATE SUPPLY\n\nFoundry Way:\n\nTERMENAL 02 01/01/24\n\nREF 78089\n\n| Gasket net | 53.49 |\n|---|---|\n| Coupling mut | 58.80 |\n| Bearing 6204 | 58.29 |\n| Hex belt MS2 | 78.65 |\n| Drive belt | 38.22 |\n| TOTAL | 264.86 |\n\nCARD **\\*\\*\\***0942"
+    },
+    {
+      "file": "page-21.png",
+      "label": "Till receipt (water)",
+      "damage": "water",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: REF; DATE; TOTAL; CARD. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "REF": "27753",
+        "DATE": "27/10/24",
+        "TOTAL": "324.37",
+        "CARD": "****2257"
+      },
+      "ocr": "THORNBURYPLANTHIRE\nMarket Hill\nTERMINAL 01\n27/10/24\nREF 27753\nBearing 6204\n83.46\nBearing 6204\n84.91\nGasket set\n37.14\nCoupling nut\n36.75\nHydraulic hose\n21\nBushing 40mm\n06\nTOTAL\nCARD\n***",
+      "parse": "# THORNBURY PLANT HIRE\n\nMarket Hill\n\nTERMINAL 01\n\n27/10/24\n\nREF 27753\n\n| Bearing 6204 | 83.46 |\n|---|---|\n| Bearing 6204 | 84.91 |\n| Gasket set | 37.14 |\n| Coupling nut | 36.75 |\n| Hydraulic hose | 21 |\n| Bushing 40mm | 90 |\n| TOTAL |  |\n| CARD ***** |  |"
+    },
+    {
+      "file": "page-22.png",
+      "label": "Till receipt (torn)",
+      "damage": "torn",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: REF; DATE; TOTAL; CARD. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "REF": "68785",
+        "DATE": "11/11/23",
+        "TOTAL": "150.95",
+        "CARD": "****8751"
+      },
+      "ocr": "RAVENSWORTHLTD\nFoundry Way\nTERMINAL05\n11/11/23\nREF 68785\nGasket set\n29.80\nHex bolt M12\n8.27\nSeal kit\n10.86\nBearing 6204\n27.28\nHydraulic hose\n74.73\nTOTAL\n150.95\nCARD ****8751",
+      "parse": "**RAVENSWORTH LTD**\n\nFoundry Way\n\nTERMINAL 05 11/11/23\nREF 68785\n\n| Gasket set | 29.80 |\n|---|---|\n| Hex bolt M12 | 8.27 |\n| Seal kit | 10.86 |\n| Bearing 6204 | 27.28 |\n| Hydraulic hose | 74.73 |\n| TOTAL | 150.95 |\n| CARD \\*\\*\\*\\*8751 |  |"
+    },
+    {
+      "file": "page-23.png",
+      "label": "Till receipt (dim photo)",
+      "damage": "dim photo",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: REF; DATE; TOTAL; CARD. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "REF": "80594",
+        "DATE": "14/02/22",
+        "TOTAL": "176.89",
+        "CARD": "****4566"
+      },
+      "ocr": "KESTREL MILLS\n14/02/22\nEre rope Bnn\n14.73\nBearing 6204\n69.80\nCouplingnNt\n37.33\nFLrerope\n39.20\neslet set\n13.81\nTOTAL\n176.89",
+      "parse": "# KESTREL MILLS\n\nQuarry Rope\n\n| TERMENAL 87\nREF 80394 | 14/92/22 |\n|---|---|\n| Wire rope Bmn | 16.73 |\n| Bearing 6204 | 69.80 |\n| Coupling nut | 37.33 |\n| Wire rope Bmn | 39.20 |\n| Gasket set | 13.81 |\n| TOTAL | 176.89 |\n| CARD *****4566 |  |"
+    },
+    {
+      "file": "page-24.png",
+      "label": "Till receipt (bleed)",
+      "damage": "bleed",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: REF; DATE; TOTAL; CARD. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "REF": "39453",
+        "DATE": "15/09/26",
+        "TOTAL": "109.06",
+        "CARD": "****9959"
+      },
+      "ocr": "SALT CREEK DAIRY\nKiln Street\n29Jon9ji2\nTERMINAL 01\n15/09/26\nREF 39453\nGasket set\n23.44\n187.9300\nGasket set\n25.91\n\\59.71 Y99NigN3\nBushing 40mm\n109.06  bg0olsg.\nTOTAL\nCARD ****9959\n2.0N:9Ji2NO2NWoH\nt",
+      "parse": "# SALT CREEK DAIRY\n\nKiln Street\n\nTERMINAL 01 15/09/26\n\nREF 39453\n\n| Gasket set | 23.44 |\n|---|---|\n| Gasket set | 25.91 |\n| Bushing 40mm | 59.71 |\n| TOTAL | 109.06 |\n| CARD \\*\\*\\*\\*9959 |  |\n\n2.01:0352 NO 21400H\n\nophintas motif beaw stre"
+    },
+    {
+      "file": "page-25.png",
+      "label": "Patient intake form (fax)",
+      "damage": "fax",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: NAME; DATE; RECORD NUMBER; SYMPTOM TICKED. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "NAME": "Tomas Adeyemi",
+        "DATE": "27/05/26",
+        "RECORD NUMBER": "680 205 2044",
+        "SYMPTOM TICKED": "Fatigue"
+      },
+      "ocr": "FAX FROM 561-3922 P.4 05/16 03:46\nPATIENT INTAKE\nNale\nDate\nRecord nuimber\n620 205 2044\nSymptoms reported\nFever\n\u53e3\nCough\nFatigue\nHeadache\nNausea",
+      "parse": "FAX FROM 561-3922 P.4 05/16 03:48\n\n# PATIENT INTAKE\n\nName\n\nDate\n\nRecord number\n\n27/05/26\n\n680 205 2044\n\nSymptoms reported\n\nFever\n\nCough\n\nFatigue\n\nHeadache\n\nNausea"
+    },
+    {
+      "file": "page-26.png",
+      "label": "Patient intake form (crumpled)",
+      "damage": "crumpled",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: NAME; DATE; RECORD NUMBER; SYMPTOM TICKED. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "NAME": "Lena Ferreira",
+        "DATE": "06/05/26",
+        "RECORD NUMBER": "912 299 4481",
+        "SYMPTOM TICKED": "Cough"
+      },
+      "ocr": "PATIENT INTAKE\nName\nDate\nRecord number\n912 299 4481\nSymptomsreported\n\u53e3\nFever\nCough\nFatigue\nHeadache\nNausea",
+      "parse": "# PATIENT INTAKE\n\n| Name |  |\n|---|---|\n| Date | 06/03/26 |\n| Record number | 912 289 4481 |\n\nSymptoms reported\n\nFever\n\nCough\n\nFatigue\n\nHeadache\n\nNausea"
+    },
+    {
+      "file": "page-27.png",
+      "label": "Patient intake form (photocopy)",
+      "damage": "photocopy",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: NAME; DATE; RECORD NUMBER; SYMPTOM TICKED. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "NAME": "Rosa Whitfield",
+        "DATE": "03/06/22",
+        "RECORD NUMBER": "950 309 3024",
+        "SYMPTOM TICKED": "Fatigue"
+      },
+      "ocr": "PATIENT INTAKE\nName.\nDate\n03/06/22\nRecord number\n950 309 3024\nSymptomsreported\n\u53e3\nFever\n\u53e3\nCough\nFatigue\nHeadache\nNausea",
+      "parse": "# PATIENT INTAKE\n\nName:\n\nDate:\n\n03/06/27\n\nRecord number:\n\n950 309 3024\n\nSymptoms reported\n\nFever\n\nCough\n\nFatigue\n\nHeadache\n\nNausea"
+    },
+    {
+      "file": "page-28.png",
+      "label": "Patient intake form (low-res)",
+      "damage": "low-res",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: NAME; DATE; RECORD NUMBER; SYMPTOM TICKED. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "NAME": "Ingrid Castellano",
+        "DATE": "09/02/24",
+        "RECORD NUMBER": "174 335 5878",
+        "SYMPTOM TICKED": "Cough"
+      },
+      "ocr": "PATIENTINTAKE\nName\nDate\n09/02/24\nRecordnumber\n1793355878\nSympitomsreported\n\u53e3\nFever\nCough\n\u53e3\nFatigue\n\u53e3\nHeadache\nNausea",
+      "parse": "# PATIENT INTAKE\n\nName .....\n\nDate 09/02/24 .....\n\nRecord number 174 335 5878 ...\n\nSymptoms reported\n\nFever ..... Cough ..... Fatigue ..... Headache ..... Nausea ....."
+    },
+    {
+      "file": "page-29.png",
+      "label": "Patient intake form (water)",
+      "damage": "water",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: NAME; DATE; RECORD NUMBER; SYMPTOM TICKED. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "NAME": "Nadia Lindqvist",
+        "DATE": "11/08/25",
+        "RECORD NUMBER": "698 568 6953",
+        "SYMPTOM TICKED": "Headache"
+      },
+      "ocr": "PATNIINTAKE\nName\nDate\n11/08/25\necordnumber\n698 568 6953\nFever\nCough\nFatigue\nHeadache\nNausea",
+      "parse": "# PAINI INTAKE\n\n| **Name** |  |\n|---|---|\n| **Date** | 11/08/25 |\n| **Record number** | 698 568 6953 |\n\n| Fever |\n|---|\n| Cough |\n| Fatigue |\n| \u2713Headache |\n| Nausea |"
+    },
+    {
+      "file": "page-30.png",
+      "label": "Patient intake form (torn)",
+      "damage": "torn",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: NAME; DATE; RECORD NUMBER; SYMPTOM TICKED. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "NAME": "Ingrid Bergstrom",
+        "DATE": "01/10/21",
+        "RECORD NUMBER": "364 675 9839",
+        "SYMPTOM TICKED": "Headache"
+      },
+      "ocr": "Name\nDate\n01/10/21\nRecord number\n3646759839\nSymptoms reported\nFever\nCough\nFatigue\nHeadache\nNausea",
+      "parse": ""
+    },
+    {
+      "file": "page-31.png",
+      "label": "Patient intake form (dim photo)",
+      "damage": "dim photo",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: NAME; DATE; RECORD NUMBER; SYMPTOM TICKED. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "NAME": "Sunita Duval",
+        "DATE": "06/09/23",
+        "RECORD NUMBER": "603 831 7524",
+        "SYMPTOM TICKED": "Fatigue"
+      },
+      "ocr": "PATIENTINTAKE\n06/09/23\n6038317529",
+      "parse": ""
+    },
+    {
+      "file": "page-32.png",
+      "label": "Patient intake form (bleed)",
+      "damage": "bleed",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: NAME; DATE; RECORD NUMBER; SYMPTOM TICKED. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "NAME": "Kwame Bergstrom",
+        "DATE": "18/10/23",
+        "RECORD NUMBER": "844 810 4706",
+        "SYMPTOM TICKED": "Headache"
+      },
+      "ocr": "PATIENT INTAKE\n2HIbbINe rBEr\nName\nDate\n18/10/23\nRecord number\n8448104706\nSymptoms reported\nFever.\nCough\nFatigue\nS033203081\nHeadache\nNausea",
+      "parse": ""
+    },
+    {
+      "file": "page-33.png",
+      "label": "Shipping label (fax)",
+      "damage": "fax",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: TRACKING; TO; WEIGHT; DESTINATION. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "TRACKING": "1Z371281022",
+        "TO": "Lena Hollis",
+        "WEIGHT": "36.3",
+        "DESTINATION": "212 Cedar Lane"
+      },
+      "ocr": "SHIPDING\nLAEEL\nT.\nLene\nHollis\n2iz Cedar Lane\nWEIGHT 36.3 kg\nTRACKING 1Z371281022\n12371281022",
+      "parse": "FAX FROM 447-9200 P5 11/17 10:00\n\nSHIPPING LABEL\n\nTo: Lane Hollie\n\n212 Cedar Lane\n\nWEIGHT 36.3 kg\n\nTRACKING 1Z371281022\n\n1Z371281022"
+    },
+    {
+      "file": "page-34.png",
+      "label": "Shipping label (crumpled)",
+      "damage": "crumpled",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: TRACKING; TO; WEIGHT; DESTINATION. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "TRACKING": "1Z721618235",
+        "TO": "Priya Whitfield",
+        "WEIGHT": "63.2",
+        "DESTINATION": "242 Wharf Road"
+      },
+      "ocr": "SHIPPING LABEL\nTO:\nPriya Whitfield\n242WharfRoad\nWEIGHT 63.2 kg\nTRACKING 1Z721618235\n1Z721618235",
+      "parse": "**SHIPPING LABEL**\n\nTO:\n\nPriya Whitfield\n\n242 Wharf Road\n\nWEIGHT 63.2 kg\n\nTRACKING 1Z721618235\n\n1Z721618235"
+    },
+    {
+      "file": "page-35.png",
+      "label": "Shipping label (photocopy)",
+      "damage": "photocopy",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: TRACKING; TO; WEIGHT; DESTINATION. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "TRACKING": "1Z559794929",
+        "TO": "Yuki Hollis",
+        "WEIGHT": "29.3",
+        "DESTINATION": "295 Kiln Street"
+      },
+      "ocr": "SHIPPING LABEL\nTO:\nYuki Hollis\n295KilnStreet\nWEIGHT29.3kg\nTRACKING.1Z559794929\n1Z559794929",
+      "parse": "**SHIPPING LABEL**\n\nTO:\n\nYuki Hollis\n\n295 Kiln Street\n\nWEIGHT 29.3 kg\n\nTRACKING 1Z559794929\n\n1Z559794929"
+    },
+    {
+      "file": "page-36.png",
+      "label": "Shipping label (low-res)",
+      "damage": "low-res",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: TRACKING; TO; WEIGHT; DESTINATION. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "TRACKING": "1Z746472482",
+        "TO": "Omar Castellano",
+        "WEIGHT": "35.0",
+        "DESTINATION": "194 Foundry Way"
+      },
+      "ocr": "SHIPPING LABEL\nTO:\nOmar Castellano\n194FoundryWay\nWEIGHT3S.Okg\nTRACKING 12745472482\n12746472482",
+      "parse": "| **SHIPPING LABEL** |  |\n|---|---|\n| TO: Omar Castellano |  |\n| 194 Foundry Way |  |\n| WEIGHT 35.0 kg | TRACKING 12746472482 |\n\n12746472482"
+    },
+    {
+      "file": "page-37.png",
+      "label": "Shipping label (water)",
+      "damage": "water",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: TRACKING; TO; WEIGHT; DESTINATION. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "TRACKING": "1Z492694011",
+        "TO": "Nadia Duval",
+        "WEIGHT": "11.9",
+        "DESTINATION": "154 Foundry Way"
+      },
+      "ocr": "SHIPPING L\nTO\uff1a\nNadia Du\n154 Foundry\nWEIGHT 11.9 kg\nTRACKING 1Z492\n694011",
+      "parse": "**SHIPPING L.D.**\n\nTO: **Nadia DuY**\n\n154 Foundry W.S.\n\nWEIGHT 11.9 kg\n\nTRACKING 124926\n\n694011"
+    },
+    {
+      "file": "page-38.png",
+      "label": "Shipping label (torn)",
+      "damage": "torn",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: TRACKING; TO; WEIGHT; DESTINATION. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "TRACKING": "1Z469681837",
+        "TO": "Rafael Nakamura",
+        "WEIGHT": "71.0",
+        "DESTINATION": "117 Cedar Lane"
+      },
+      "ocr": "SHIPPING LABEL\nTO:\nRafael Nakamura\n117 Cedar Lane\nWEIGHT 71.0 kg\nTRACKING 1Z469681837\n1Z469681837",
+      "parse": "**SHIPPING LABEL**\n\n<u>TO:</u> **Rafael Nakamura**\n\n117 Cedar Lane\n\nTRACKING 12469681837\n\nWEIGHT 71.0 kg\n\n1Z469681837"
+    },
+    {
+      "file": "page-39.png",
+      "label": "Shipping label (dim photo)",
+      "damage": "dim photo",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: TRACKING; TO; WEIGHT; DESTINATION. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "TRACKING": "1Z691489170",
+        "TO": "Yuki Whitfield",
+        "WEIGHT": "25.2",
+        "DESTINATION": "127 Tannery Row"
+      },
+      "ocr": "SHIPPING LABEL\nYuki Whitfield\n127Tannery Row\nWEIGHT25.2kg\n1Z691489170",
+      "parse": "**SHIPPING LABEL**\n\nTO: **Yuki Whitfield**\n\n127 Tannery Row\n\nWEIGHT 25.2 kg\n\nTRACKING 12691489170\n\n12691489170"
+    },
+    {
+      "file": "page-40.png",
+      "label": "Shipping label (bleed)",
+      "damage": "bleed",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: TRACKING; TO; WEIGHT; DESTINATION. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "TRACKING": "1Z258198953",
+        "TO": "Nadia Vasquez",
+        "WEIGHT": "61.5",
+        "DESTINATION": "131 Quarry Rise"
+      },
+      "ocr": "SHIPPINGLABEL\n29JoN 93i2\nTO:\nNadiaVasquez\n131 Quarry Rise\nfONP-OWdol\nWEIGHT 61.5 kg\n9t\nTRACKING1Z258198953\n1Z258198953",
+      "parse": "**SHIPPING LABEL**\n\nTO: Nadia Vasquez\n\n131 Quarry Rise\n\nWEIGHT 61.5 kg\n\nTRACKING 12258198953\n\n1Z258198953\n\ne.g. title no work\n\nsun prilquo bow stop"
+    },
+    {
+      "file": "page-41.png",
+      "label": "Handwritten meter log (fax)",
+      "damage": "fax",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: SITE; LAST READING; LAST READING DATE; LAST READ BY. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "SITE": "SITE-73",
+        "LAST READING": "30778",
+        "LAST READING DATE": "27/04/26",
+        "LAST READ BY": "Sunita"
+      },
+      "ocr": "FAX FROM511-8924 P.8 12/09 02:48\nMETER READINGS\nSlte S/TE-73\nMeter\nReading\nBy\n::Date\n01/05/23\nM7\n51407.\nie\n27/11/?4\nRM.\n:78362\n 12/04/26\nM-5.\n32148\n7165?\n06/04/25\n05/12/25\nM.\nKwame\ndunita\n271014126\n30778",
+      "parse": "FAXFROM511-8924 P8 1209 0248\n\n# METER READINGS\n\nSite SITE-73\n\n| **Date** | **Meter** | **Reading** | **By** |\n|---|---|---|---|\n| 01/05/23 | M-7 | 5/907 | Kwame |\n| 27/11/24 | M-S | 18362 | dunita |\n| 12/04/26 | M-S | 52198 | Angrid |\n| 06/04/25 | M-7 | 31659 | Colin |\n| 05/12/25 | M-S | 57607 | Kwame |\n| 27/04/26 | M-2 | 50778 | dunita |"
+    },
+    {
+      "file": "page-42.png",
+      "label": "Handwritten meter log (crumpled)",
+      "damage": "crumpled",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: SITE; LAST READING; LAST READING DATE; LAST READ BY. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "SITE": "SITE-22",
+        "LAST READING": "80534",
+        "LAST READING DATE": "11/07/24",
+        "LAST READ BY": "Rafael"
+      },
+      "ocr": "METER READINGS\nSite SITE-22\nDate\nMeter\nReading\nBy\n11/02/23\nM-7\nKwame\n22122\n19/09/21\nPriya\n17918\n15/08/23\nM=2\n18846\nColin\n16104124\nM-s\n60986\ndunita\n11/07/24\nM-7\n80534\nRafael",
+      "parse": "# METER READINGS\n\nSite SITE-22\n\n| **Date** | **Meter** | **Reading** | **By** |\n|---|---|---|---|\n| 19/02/23 | M-7 | 22122 | Kwame |\n| 19/04/21 | M-2 | 17918 | Priya |\n| 15/08/23 | M-2 | 18846 | Colin |\n| 16/04/24 | M-5 | 60986 | Sunita |\n| 19/03/24 | M-7 | 80534 | Rafael |"
+    },
+    {
+      "file": "page-43.png",
+      "label": "Handwritten meter log (photocopy)",
+      "damage": "photocopy",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: SITE; LAST READING; LAST READING DATE; LAST READ BY. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "SITE": "SITE-80",
+        "LAST READING": "40931",
+        "LAST READING DATE": "18/06/21",
+        "LAST READ BY": "Hank"
+      },
+      "ocr": "METER READINGS\nSiteSITE-80\nDate\nMeter\nReading\nBy\n11/00/26\nMr6\n91999.\nHank\n05/04/24\n7M-7\nE9hEE\nYuki\n18/09/23\nM-1\n45593\nPriya\n1310021\n40931",
+      "parse": "# METER READINGS\n\nSite SITE-80\n\n| **Date** | **Meter** | **Reading** | **By** |\n|---|---|---|---|\n| 11/06/26 | M-6 | 91999 | Hank |\n| 05/04/24 | M-7 | 33463 | Yuki |\n| 18/09/23 | M-1 | 45593 | Priya |\n| 18/06/21 | M-5 | 40931 | Hank |"
+    },
+    {
+      "file": "page-44.png",
+      "label": "Handwritten meter log (low-res)",
+      "damage": "low-res",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: SITE; LAST READING; LAST READING DATE; LAST READ BY. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "SITE": "SITE-48",
+        "LAST READING": "62648",
+        "LAST READING DATE": "19/08/25",
+        "LAST READ BY": "Hank"
+      },
+      "ocr": "METER READINGS\nSAeSITE-41\nDate\nMecer\nRealieg\nM-s\nM2",
+      "parse": "# METER READINGS\n\n**Site SITE-48**\n\n| Date | Meter | Reading | By |\n|---|---|---|---|\n| <unknown> | <unknown> | <unknown> | <unknown> |\n| <unknown> | <unknown> | <unknown> | <unknown> |\n| <unknown> | <unknown> | <unknown> | <unknown> |\n| <unknown> | <unknown> | <unknown> | <unknown> |"
+    },
+    {
+      "file": "page-45.png",
+      "label": "Handwritten meter log (water)",
+      "damage": "water",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: SITE; LAST READING; LAST READING DATE; LAST READ BY. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "SITE": "SITE-55",
+        "LAST READING": "18391",
+        "LAST READING DATE": "02/03/23",
+        "LAST READ BY": "Yuki"
+      },
+      "ocr": "ER READ\nSITE-55\nMeter\nBy\n25\n26\nM-2\nColin\n13/04/26\nm\nColin\n576\n18/09/21\nM-1\nNadia\n02/03/23\nM-4\n18391\nYuki",
+      "parse": "## ER READ\n\nSITE-55\n\n| **Te** | **Meter** |  | **By** |\n|---|---|---|---|\n| 25, 126 | M-2 |  | Colin |\n| 13/09/26 | M- | 576 | Colin |\n| 18/09/21 | M-1 | 14770 | Nadia |\n| 02/03/23 | M-4 | 18391 | Yuki |"
+    },
+    {
+      "file": "page-46.png",
+      "label": "Handwritten meter log (torn)",
+      "damage": "torn",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: SITE; LAST READING; LAST READING DATE; LAST READ BY. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "SITE": "SITE-47",
+        "LAST READING": "92889",
+        "LAST READING DATE": "08/02/21",
+        "LAST READ BY": "Nadia"
+      },
+      "ocr": "Reading\nBy\n13110125\nM-6\nPriya\n30684\n28109123\nM-7\n84921\nRooa\n24/0 1/23\nM-1\n46414\ndunita\n22/04/23\nM-2\n41660\nRadael\nNadia\n08/02121\nM-5\n92889",
+      "parse": "| **Date** | **Refer** | **Reading** | **By** |\n|---|---|---|---|\n| 13/10/25 | M-6 | 30684 | Priya |\n| 28/09/23 | M-7 | 84921 | Rosa |\n| 24/09/23 | M-1 | 46494 | Lunita |\n| 22/04/23 | M-2 | 41660 | Rafael |\n| 08/02/21 | M-5 | 92889 | Nadia |"
+    },
+    {
+      "file": "page-47.png",
+      "label": "Handwritten meter log (dim photo)",
+      "damage": "dim photo",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: SITE; LAST READING; LAST READING DATE; LAST READ BY. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "SITE": "SITE-59",
+        "LAST READING": "88898",
+        "LAST READING DATE": "22/04/22",
+        "LAST READ BY": "Omar"
+      },
+      "ocr": "METER READINGS\nSiteSITE-59\nBy\nDate\nMeter\nRoca\nM.8\n75903\n07/03/24\nms\n75397\nJomaa\n20/00/23\nlena\nM-8\n58540\n02/01/25\nOmar\nM6\n22898\n22/04/22",
+      "parse": "# METER READINGS\n\nSite SITE-59\n\n| **Date** | **Meter** | **Reading** | **By** |\n|---|---|---|---|\n| 07/03/24 | M.8 | 75403 | Roca |\n| 20/06/23 | M.S | 75397 | Jomaa |\n| 02/01/25 | M.8 | 58590 | Lena |\n| 22/04/22 | M.6 | 87818 | Bman |"
+    },
+    {
+      "file": "page-48.png",
+      "label": "Handwritten meter log (bleed)",
+      "damage": "bleed",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: SITE; LAST READING; LAST READING DATE; LAST READ BY. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "SITE": "SITE-34",
+        "LAST READING": "54650",
+        "LAST READING DATE": "27/10/24",
+        "LAST READ BY": "Nadia"
+      },
+      "ocr": "METERREADINGS\nSiteSITE-34..\n29J0N 9J12\nDate\nMeter\nReading\nBy\n01/10/21\nM-2\n91693\nBeatrice\n24102125\nM-3\nPriya\n63749\nM-6\nOY\n05101/22\n29574.\nHank\n28/08/25\nM-3\nNadia\n58208\n19/11/21\nM-5\n68353\nRaXael\n54650\nNadia.\n27110124\nM-1",
+      "parse": "# METER READINGS\n\nSite SITE-34\n\n| **Date** | **Meter** | **Reading** | **By** |\n|---|---|---|---|\n| 01/10/21 | M-2 | 91693 | Beatrice |\n| 24/02/25 | M-3 | 63749 | Priya |\n| 05/01/22 | M-6 | 29574 | Hank |\n| 28/08/25 | M-3 | 58208 | Nadia |\n| 19/11/21 | M-5 | 68353 | Rafael |\n| 27/10/24 | M-1 | 54650 | Nadia |"
+    },
+    {
+      "file": "page-49.png",
+      "label": "Supplier invoice (fax)",
+      "damage": "fax",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: INVOICE; ISSUED; DUE; TOTAL DUE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "INVOICE": "INV-41023",
+        "ISSUED": "17/02/23",
+        "DUE": "21/04/22",
+        "TOTAL DUE": "8,795.86"
+      },
+      "ocr": "FAX FROM 373-6053 P.1 08/03 00:10\n'Invoice\n1NV-41023\nNorthgate Supply\nlssued\n17/02/23\n287KilnStreet\nDue\n21/04/22\n: Rate\nAimount\nQty\n20\n255.89.\n5,117.71\nDrive bolt\n216.49\n1.948.39\n9\nBearing 6204\nSubtotal\n7.329,89\nVAT 20%\n1,465.98\n8795.86\nTOTAL DUE\nPAID",
+      "parse": "FAXFROM 373-6053 P1 08/03 00:10\n\n**Northgate Supply**\n\n287 Kiln Street\n\nInvoice INV-41023\n\nIssued 17/02/23\n\nDue 21/04/22\n\nDescription\n\nDrive belt\n\nCash\n\nBearing 6204\n\n| **Qty** | **Rate** | **Amount** |\n|---|---|---|\n| 20 | 255.89 | 5,117.71 |\n| 4 | 65.05 | 263.70 |\n| 9 | 216.49 | 1,948.39 |\n| Subtotal |  | 7,329.89 |\n| VAT 20% |  | 1,465.98 |\n| TOTAL DUE |  | 8,795.86 |\n\nPAID"
+    },
+    {
+      "file": "page-50.png",
+      "label": "Supplier invoice (crumpled)",
+      "damage": "crumpled",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: INVOICE; ISSUED; DUE; TOTAL DUE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "INVOICE": "INV-57886",
+        "ISSUED": "13/08/23",
+        "DUE": "09/08/22",
+        "TOTAL DUE": "19,239.90"
+      },
+      "ocr": "Ardent Fabrication\nInvoice\nINV-57886\n210FoundryWay\nIssued\n13/08/23\nDue\n09/08/22\nDescription\nQty\nRate\nAmount\nFilter cartridge\n174.80\n7\n24.97\nCaupling nut\n22\n285.19\n6,274.27\nGasket set\n5\n329.78\n1,648.91\nFiter cartridge\n18\n106.48\n1,916.59\nWire rope 8mm\n334.37\n6,018.67\n18\nSubtotal\n16,033.25\nVAT20%\n3,206.65\nTOTAL DUE\n19,239.90",
+      "parse": "| Invoice | INV-57886 |\n|---|---|\n| Issued | 13/08/23 |\n| Due | 09/08/22 |\n\n| **Description** | **Qty** | **Rate** | **Amount** |\n|---|---|---|---|\n| Filter cartridge | 7 | 24.97 | 174.80 |\n| Coupling nut | 22 | 285.19 | 6,274.27 |\n| Gasket set | 5 | 329.78 | 1,648.91 |\n| Filter cartridge | 18 | 106.48 | 1,916.59 |\n| Wire rope 8mm | 18 | 334.37 | 6,018.67 |\n\n| Subtotal | 16,033.25 |\n|---|---|\n| VAT 20% | 3,206.65 |\n| TOTAL DUE | 19,239.90 |\n\nArdent Fabrication\n\n210 Foundry Way"
+    },
+    {
+      "file": "page-51.png",
+      "label": "Supplier invoice (photocopy)",
+      "damage": "photocopy",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: INVOICE; ISSUED; DUE; TOTAL DUE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "INVOICE": "INV-73091",
+        "ISSUED": "22/05/24",
+        "DUE": "22/09/21",
+        "TOTAL DUE": "7,340.30"
+      },
+      "ocr": "Corvid Logistics\nInvoice\nINV-73091\n242KilnStreet\nIssued\n22/05/24\nDue\n22/09/21\nDescription\nQty.\nRate\nAmount\nBearing 6204\n13\n325.34\n4,229.37\nWire rope 8mm.\n11\n138.64\n1,525.01\nFilter cartridge\n4\n90.63\n362.54\nSubtotal\n6,116.92\nVAT20%\n1,223.38\nTOTAL DUE\n7,340:30\nPAID",
+      "parse": "**Covid Logistics**\n\n242 Kiln Street\n\nInvoice **INV-73091**\n\nIssued **22/05/24**\n\nDue **22/09/21**\n\n| **Description** | **Qty** | **Rate** | **Amount** |\n|---|---|---|---|\n| Bearing 6204 | 13 | 325.34 | 4,229.37 |\n| Wire rope 8mm | 11 | 138.64 | 1,525.01 |\n| Filter cartridge | 4 | 90.63 | 362.54 |\n\nSubtotal 6,116.92\n\nVAT 20% 1,223.38\n\nTOTAL DUE 7,340.30\n\nPAID"
+    },
+    {
+      "file": "page-52.png",
+      "label": "Supplier invoice (low-res)",
+      "damage": "low-res",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: INVOICE; ISSUED; DUE; TOTAL DUE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "INVOICE": "INV-56994",
+        "ISSUED": "21/01/25",
+        "DUE": "20/08/21",
+        "TOTAL DUE": "14,216.99"
+      },
+      "ocr": "Ravensworh Ltd\nIVEICS\nINV-S6994\n231khn Stt\n1ssed\n21/0LS\nDue\n20/04/21\nDesclptian\nOY\nHale\nDivebe\n119.85\n479.42\nCoupiirgmt\n20\n315.43\n6,304.54\ntesing6204\n13\n10414\n1.35381\nWine rope Bnm\n22\n149.17\n3.21.02\nHyerlichte\n3\n141.29\n423.88\nSuetetal\n1L.847.49\nVT20%\n2.369.50\nTOTAL DUE\n14,216.99",
+      "parse": "**Ravensworth Ltd**\n231 Kim Street\n\nInvoice **INV-56994**\nIssued **21/01/25**\nDue **20/08/21**\n\n| **Description** | **Qty** | **Rate** | **Amount** |\n|---|---|---|---|\n| Drive belt | 4 | 119.85 | 479.42 |\n| Coupling nut | 20 | 315.43 | 6,308.56 |\n| Bearing 6204 | 13 | 104.14 | 1,353.81 |\n| Wire rope 8mm | 22 | 149.17 | 3,281.82 |\n| Hydraulic hose | 3 | 141.29 | 423.88 |\n\nSubtotal 11,647.49\nVAT 20% 2,369.50\nTOTAL DUE 14,216.99"
+    },
+    {
+      "file": "page-53.png",
+      "label": "Supplier invoice (water)",
+      "damage": "water",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: INVOICE; ISSUED; DUE; TOTAL DUE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "INVOICE": "INV-36900",
+        "ISSUED": "04/04/25",
+        "DUE": "07/04/22",
+        "TOTAL DUE": "12,513.59"
+      },
+      "ocr": "Ardent Fabrication\nInvoice\nINV-36900\n106 Tannery Row\nIssued\n04/04/25\nDue\n07/04/22\nDes\nQty\nRate\nAmount\nHex bolt M12\n2\n244.92\n48\nBushing 40mm\n16\n340.23\n5,44\nSeal kit\n15\n232.68\n3,490.23\nCoupling nut\n19\n52.85\n1,004.19\nSubtotal\n10,427.99\nVAT20%\n2,085.60\nTOTALDUE\n12,513.59\nPAID",
+      "parse": "| Invoice | INV-36900 |\n|---|---|\n| Issued | 04/04/25 |\n| Due | 07/04/22 |\n\n### Ardent Fabrication\n\n106 Tannery Row\n\n| **Des** | **Qty** | **Rate** | **Amount** |\n|---|---|---|---|\n| Hex bolt M12 | 2 | 244.92 | 48 |\n| Bushing 40mm | 16 | 340.23 | 5,44 |\n| Seal kit | 15 | 232.68 | 3,490.23 |\n| Coupling nut | 19 | 52.85 | 1,004.19 |\n\n| Subtotal | 10,427.99 |\n|---|---|\n| VAT 20% | 2,085.60 |\n| TOTAL DUE | 12,513.59 |"
+    },
+    {
+      "file": "page-54.png",
+      "label": "Supplier invoice (torn)",
+      "damage": "torn",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: INVOICE; ISSUED; DUE; TOTAL DUE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "INVOICE": "INV-62350",
+        "ISSUED": "10/08/23",
+        "DUE": "21/05/26",
+        "TOTAL DUE": "9,525.20"
+      },
+      "ocr": "vid Logistics\nInvoice\nINV-62350\nnarf Road\nIssued\n10/08/23\nDue\n21/05/26\ncription\nQty\nRate\nAmount\nbelt\n13\n221.02\n2,873.20\naulic hose\n1\n89.41\n89.41\nebelt\n4\n344.42\n1,377.69\nring 6204\n9\n399.71\n3,597.38\nSubtotal\n7,937.67\nVAT 20%\n1,587.53\nTOTAL DUE\n9,525.20",
+      "parse": "# Advid Logistics\n\n\u2022 Sharf Road\n\nInvoice **INV-62350**\n\nIssued **10/08/23**\n\nDue **21/05/26**\n\n| **Description** | **Qty** | **Rate** | **Amount** |\n|---|---|---|---|\n| Bike belt | 13 | 221.02 | 2,873.20 |\n| Aulic hose | 1 | 89.41 | 89.41 |\n| Bike belt | 4 | 344.42 | 1,377.69 |\n| Bring 6204 | 9 | 399.71 | 3,597.38 |\n\nSubtotal 7,937.67\n\nVAT 20% 1,587.53\n\nTOTAL DUE 9,525.20"
+    },
+    {
+      "file": "page-55.png",
+      "label": "Supplier invoice (dim photo)",
+      "damage": "dim photo",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: INVOICE; ISSUED; DUE; TOTAL DUE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "INVOICE": "INV-91304",
+        "ISSUED": "01/02/26",
+        "DUE": "28/07/24",
+        "TOTAL DUE": "15,236.65"
+      },
+      "ocr": "Blue Harbor Freight\nINV-91304\n01/02/26\n28/07/24\n16\n364.06\n5,825.01\nBskese\n11\n62.99\n692.89\n14\n156.63\n2,192.76\n22\n95.49\n2,100.67\n18\n104.77\n1,885.87\n12,697.21\nVAT201\n2,539.44\nTOTALDUE\n5,236.65\nPAID",
+      "parse": "Blue Harbor Freight\n\nInvoice INV-91304\n\nIssued 01/02/26\n\nDue 28/07/24\n\n115 Anvil Court\n\n| **Description** | **Qty** | **Rate** | **Amount** |\n|---|---|---|---|\n| Coupling nut | 16 | 364.06 | 5,825.01 |\n| Gasket set | 11 | 62.99 | 692.89 |\n| Coupling nut | 14 | 156.63 | 2,192.76 |\n| Drive belt | 22 | 95.49 | 2,100.67 |\n| Coupling nut | 18 | 104.77 | 1,885.87 |\n\nSubtotal 12,697.21\n\nWAT 20% 2,539.44\n\nTOTAL DUE 5,236.65\n\nPAID"
+    },
+    {
+      "file": "page-56.png",
+      "label": "Supplier invoice (bleed)",
+      "damage": "bleed",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: INVOICE; ISSUED; DUE; TOTAL DUE. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "INVOICE": "INV-76678",
+        "ISSUED": "08/11/23",
+        "DUE": "24/03/22",
+        "TOTAL DUE": "2,620.33"
+      },
+      "ocr": "Blue Harbor Freight\nInvoice\nINV-76678\n68Market Hill\nIssued\n08/11/23\n29J0N\nDue\n24/03/22\nDescription\nQty\nRate\nAmount\nHex bolt M12\n3\n296.45\n889.35\nHydraulichose\n2\n33.00\n66.00\nBearing 6204\n18\n68.24\n1,228.25\nSubtotal\n2,183.60\nVAT 20%\n\u00b7436.72\nTOTALDUE\n2,620.33",
+      "parse": "**Blue Harbor Freight**\n\n68 Market Hill\n\nInvoice **INV-76678**\n\nIssued **08/11/23**\n\nDue **29/04** **24/03/22**\n\n| **Description** | **Qty** | **Rate** | **Amount** |\n|---|---|---|---|\n| Hex bolt M12 | 3 | 296.45 | 889.35 |\n| Hydraulic hose | 2 | 33.00 | 66.00 |\n| Bearing 6204 | 18 | 68.24 | 1,228.25 |\n| Subtotal VAT 20% |  |  | 2,183.60 436.72 |\n| TOTAL DUE |  |  | 2,620.33 |"
+    },
+    {
+      "file": "page-57.png",
+      "label": "Internal memo (fax)",
+      "damage": "fax",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: FROM; TO; DATE; SUBJECT. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "FROM": "Rosa Vasquez",
+        "TO": "Beatrice Bergstrom",
+        "DATE": "22/08/26",
+        "SUBJECT": "Supplier price increase"
+      },
+      "ocr": "FAX FROM 895-4505 P.6 12/04 05:59\nINTERNAL MEMO\nFrom\nRosa Vasquez\nTo\nBeatrlceBergstrom\nDate\n22/08/26\nSubject\nSuppllerprlce Increase\nPlease rote the change described above takes effect from the date shown.\nAny exceptions must be raised in writing and approved by the site manager.",
+      "parse": "FAX FROM 896-4505 P6 12/04 05:59\n\nINTERNAL MEMO\n\nFrom Rosa Vasquez\n\nTo Beatrice Bergstrom\n\nDate 22/08/26\n\nSubject Supplier price increase\n\nPlease note the change described above takes effect from the date shown. Team leads should confirm receipt with the operations desk before Friday. Any exceptions must be raised in writing and approved by the site manager.\n\n- Rosa"
+    },
+    {
+      "file": "page-58.png",
+      "label": "Internal memo (crumpled)",
+      "damage": "crumpled",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: FROM; TO; DATE; SUBJECT. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "FROM": "Omar Petrov",
+        "TO": "Hank Adeyemi",
+        "DATE": "03/10/26",
+        "SUBJECT": "Site access change"
+      },
+      "ocr": "INTERNALMEMO\nFrom\nOmarPetrov\nTo\nHankAdeyemi\nDate\n03/10/26\nSubject\nSiteaccesschange\nPlease note the change described above takes effect from the date shown.\nTeam leads should confirm receipt with the operations desk before Friday.\nOmar",
+      "parse": "INTERNAL MEMO\n\n| From | Omar Petrov |\n|---|---|\n| To | Hank Adeyemi |\n| Date | 03/10/26 |\n| Subject | Site access change |\n\nPlease note the change described above takes effect from the date shown. Team leads should confirm receipt with the operations desk before Friday. Any exceptions must be raised in writing and approved by the site manager.\n\n- Omar"
+    },
+    {
+      "file": "page-59.png",
+      "label": "Internal memo (photocopy)",
+      "damage": "photocopy",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: FROM; TO; DATE; SUBJECT. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "FROM": "Omar Ferreira",
+        "TO": "Nadia Nakamura",
+        "DATE": "03/01/26",
+        "SUBJECT": "Shutdown window"
+      },
+      "ocr": "INTERNAL MEMO\nFrom\nOmarFerreira\nNadiaNakamura\nDate\n03/01/26\nSubject\nShutdownwindow\nPlease note the change described above takeseffectfrom the date shown.\nTeam leadsshould confirm receiptwith the operations desk beforeFriday.\nAny exceptions must be raised in writing and approved by the site manager.\n-Omar",
+      "parse": "INTERNAL MEMO\n\nFrom Omar Ferreira\n\nTo Nadia Nakamura\n\nDate 03/01/26\n\nSubject Shutdown window\n\nPlease note the change described above takes effect from the date shown. Team leads should confirm receipt with the operations desk before Friday. Any exceptions must be raised in writing and approved by the site manager.\n\n- Omar"
+    },
+    {
+      "file": "page-60.png",
+      "label": "Internal memo (low-res)",
+      "damage": "low-res",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: FROM; TO; DATE; SUBJECT. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "FROM": "Beatrice Nasser",
+        "TO": "Omar Ferreira",
+        "DATE": "24/09/21",
+        "SUBJECT": "Stock count variance"
+      },
+      "ocr": "INTERNALMEMO\nFrom\nBeatriceNasser\nTo\nOmarFerrelra\nDate\n24/09/21\nSubject\nStockcountvariance\nPleate note the change described above taes effect from the date shown.\nTeamleads should confirm receipt wth the eperations desk before Friday\nAny exceptions must be raised in writing and apgroved by the site manager.\n-Beatrice",
+      "parse": "INTERNAL MEMO\n\n| From | Beatrice Nasser |\n|---|---|\n| To | Omar Ferreira |\n| Date | 24/09/21 |\n| Subject | Stock count variance |\n\nPlease note the change described above takes effect from the date shown. Team leads should confirm receipt with the operations desk before Friday. Any exceptions must be raised in writing and approved by the site manager."
+    },
+    {
+      "file": "page-61.png",
+      "label": "Internal memo (water)",
+      "damage": "water",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: FROM; TO; DATE; SUBJECT. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "FROM": "Deshawn Ferreira",
+        "TO": "Rosa Bergstrom",
+        "DATE": "13/02/22",
+        "SUBJECT": "Shutdown window"
+      },
+      "ocr": "INTERNAL\nEMO\nrom\nDes\nn Ferreira\nRosa Bergstron\n13/02/22\nShutdown\note the change des\nkes effect from the\n/h\nds should confirm receipt with the operations desk before Frida\nohawn",
+      "parse": "## INTERNAL EMO\n\n| From | Deskwin Ferreira |\n|---|---|\n| To | Rosa Bergstrom |\n| Date | 13/02/22 |\n| Event | Shutdown |\n\nThe name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name. The name of the name is the name of the name. The name of the name. The name of the name of the name. The name of the name is the name of the name. The name of the name of the name. The name of the name. The name of the name is the name of the name. The name of the name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name. The name of the name. The name of the name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name of the name of the name. The name of the name of the name. The name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name. The name of the name of the name of the name. The name of the name of the name of the name. The name of the name of the name. The name of the name of the name of the name of the name. The name of the name of the name of the name of the name. The name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name. The name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name of the name of the name. The name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of name of the name of the name of the name of name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of name of the name of name of the name of the name of the name of name of the name of the name of the name of name of name of the name of the name of the name of name of name of name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of name of the name of the name of the name of name of name of name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of name of the name of the name of the name of name of the name of the name of name of the name of the name of name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of name of the name of the name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of name of name of the name of the name of name of the name of the name of the name of name of name of name of name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of name of the name of the name of the name of name of name of the name of name of name of the name of name of the name of the name of the name of the name of the name of the name of name of the name of the name of the name of the name of name of the name of the name of the name of the name of the name of name of the name of the name of the name of name of the name of the name of the name of the name of the name of name of name of the name of name of name of name of name of the name of the name of name of name of name of name of name of the name of name of the name of name of name of name of the name of the name of the name of name of name of the name of the name of name of the name of the name of name of the name of the name of the name of name of the name of the name of the name of the name of the name of name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of name of name of name of the name of name of name of name of the name of name of name of the name of name of the name of the name of name of name of name of the name of the name of name of name of name of name of the name of the name of the name of name of the name of name of the name of name of name of name of the name of name of name of the name of name of name of the name of name of name of the name of name of name of name of name of name of name of the name of name of name of name of the name of name of name of name of name of name of name of the name of name of name of name of name of the name of name of the name of name of name of name of name of name of the name of the name of name of name of the name of name of name of name of the name of name of the name of name of the name of name of name of name of the name of the name of the name of the name of the name of the name of the name of the name of the name of name of the name of name of the name of name of the name of the name of the name of the name of name of the name of name of name of the name of name of name of the name of the name of the name of name of the name of name of the name of the name of name of name of the name of the name of name of name of name of name of the name of name of name of name of name of the name of name of the name of name of name of name of the name of the name of name of name of name of name of name of name of the name of the name of name of the name of name of the name of name of name of the name of name of name of name of name of name of name of the name of name of the name of name of name of name of name of name of name of name of the name of name of name of name of name"
+    },
+    {
+      "file": "page-62.png",
+      "label": "Internal memo (torn)",
+      "damage": "torn",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: FROM; TO; DATE; SUBJECT. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "FROM": "Sunita Barnes",
+        "TO": "Ingrid Ferreira",
+        "DATE": "22/11/23",
+        "SUBJECT": "Overtime approval"
+      },
+      "ocr": "INTERNALMEMO\nFrom\nSunitaBarnes\nTo\nIngridFerreira\nDate\n22/11/23\nSubject\nOvertimeapproval\nPlease note the change described above takes effect from the date shown.\nTeam leads should confirm receipt with the operations desk before Friday.\nAny exceptions must be raised in writing and approved by the site manager.\n-dunita",
+      "parse": "INTERNAL MEMO\n\nFrom  **Sunita Barnes**\n\nTo Ingrid Ferreira\n\nDate 22/11/23\n\nSubject Overtime approval\n\nPlease note the change described above takes effect from the date shown. Team leads should confirm receipt with the operations desk before Friday. Any exceptions must be raised in writing and approved by the site manager."
+    },
+    {
+      "file": "page-63.png",
+      "label": "Internal memo (dim photo)",
+      "damage": "dim photo",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: FROM; TO; DATE; SUBJECT. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "FROM": "Marta Ferreira",
+        "TO": "Lena Nakamura",
+        "DATE": "13/06/23",
+        "SUBJECT": "Overtime approval"
+      },
+      "ocr": "INTERNALMEMO\nMartaFerrelre\nLena Nakar\n13/06/23\n-marta",
+      "parse": "INTERNAL MEMO\n\n| From | Marta Ferreira |\n|---|---|\n| To | Lena Nakamura |\n| Date | 13/06/23 |\n| Subject | Overtime approval |\n\nPlease note the change described above takes effect from the date shown. Team leads should confirm receipt with the operations desk before Friday. Any exceptions must be raised in writing and approved by the site manager.\n\n- Marta"
+    },
+    {
+      "file": "page-64.png",
+      "label": "Internal memo (bleed)",
+      "damage": "bleed",
+      "question": "This is a damaged document: it may be a fax, a photocopy of a photocopy, crumpled, water-stained, torn, badly lit or handwritten. Extract these fields exactly as printed: FROM; TO; DATE; SUBJECT. Answer with one line per field in the form \"Field name: value\". If a field is not on the document, write \"not found\".",
+      "fields": {
+        "FROM": "Deshawn Nakamura",
+        "TO": "Lena Ferreira",
+        "DATE": "13/07/23",
+        "SUBJECT": "Site access change"
+      },
+      "ocr": "INTERNAL MEMO\nFrom\nDeshawnNakamura\nSeupasVrw6daoa\nTo\nLena Ferreira\nJuoO livnAr8\nDate\n13/07/23\nSubject\nSite access change\nPlease note the change described above takes effect from the date shown.\nTeam leads should confirm receipt with the operations desk before Friday.\nAny exceptions must be raised in writing and approved by the site manager.\n- Deshawn",
+      "parse": "| INTERNAL MEMO | 2HIBING TABEL |\n|---|---|\n| From Deshawn Nakamura To Lena Ferreira Date 13/07/23 Subject Site access change | 83 Avi Conu TO Designu Agedos |\n\nPlease note the change described above takes effect from the date shown. Team leads should confirm receipt with the operations desk before Friday. Any exceptions must be raised in writing and approved by the site manager.\n\n- Deshawn"
+    }
+  ]
+}
